@@ -10,7 +10,7 @@
   function populate() {
     const {width, height, left, top} = sky.getBoundingClientRect();
     if (!width || !height) return;
-    const count = Math.min(360, Math.ceil(width * height / 5700));
+    const count = Math.min(260, Math.ceil(width * height / 10500));
     const clearAreas = [...document.querySelectorAll('nav, h1, .intro, .actions > *, #status')]
       .map(element => element.getBoundingClientRect());
     const fragment = document.createDocumentFragment();
@@ -33,30 +33,24 @@
         x + left > box.left - 15 && x + left < box.right + 15 &&
         y + top > box.top - 17 && y + top < box.bottom + 17)) continue;
       const el = document.createElement('i');
-      const kind = random();
-      el.dataset.shape = kind < .4 ? 'circle' : kind < .76 ? 'four' : 'five';
+      el.dataset.shape = 'circle';
       const shape = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       shape.setAttribute('viewBox', '0 0 100 100');
       shape.setAttribute('aria-hidden', 'true');
-      if (el.dataset.shape === 'circle') {
-        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('cx', '50');
-        circle.setAttribute('cy', '50');
-        circle.setAttribute('r', '38');
-        shape.append(circle);
-      } else {
-        const point = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        point.setAttribute('d', el.dataset.shape === 'four'
-          ? 'M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39Z'
-          : 'M50 2 62 37 98 38 70 60 80 96 50 75 20 96 30 60 2 38 38 37Z');
-        shape.append(point);
-      }
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', '50');
+      circle.setAttribute('cy', '50');
+      circle.setAttribute('r', '38');
+      shape.append(circle);
       el.append(shape);
       const sizeDefault = 1.8 + random() * 1.4;
       const sizeMax = 4.8 + random() * 2.4;
       const size = sizeDefault + random() * (sizeMax - sizeDefault);
-      el.style.setProperty('--turn', Math.round(random() * 359) + 'deg');
       el.style.setProperty('--tint', Math.round(random() * 52 - 26) + 'deg');
+      const depth = .3 + random() * .7;
+      el.style.setProperty('--depth', depth.toFixed(2));
+      el.style.setProperty('--z', (depth * 30).toFixed(1) + 'px');
+      el.style.setProperty('--scale', (.9 + depth * .08).toFixed(2));
       el.style.setProperty('--size-default', sizeDefault.toFixed(1) + 'px');
       el.style.setProperty('--size-max', sizeMax.toFixed(1) + 'px');
       el.style.setProperty('--delay', (-random() * 9).toFixed(2) + 's');
@@ -68,7 +62,7 @@
       el.style.left = x + 'px';
       el.style.top = y + 'px';
       fragment.append(el);
-      stars.push({ el, x, y });
+      stars.push({ el, x, y, depth });
     }
     sky.replaceChildren(fragment);
   }
@@ -91,6 +85,19 @@
     clearTimeout(timer);
     cancelAnimationFrame(frame);
     light(-500, -500, false);
+    for (const star of stars) {
+      star.el.style.setProperty('--shift-x', '0px');
+      star.el.style.setProperty('--shift-y', '0px');
+    }
+  }
+
+  function parallax(x, y) {
+    const tiltX = ((x / innerWidth) * 2 - 1) * 12;
+    const tiltY = ((y / innerHeight) * 2 - 1) * 12;
+    for (const star of stars) {
+      star.el.style.setProperty('--shift-x', (tiltX * star.depth).toFixed(2) + 'px');
+      star.el.style.setProperty('--shift-y', (tiltY * star.depth).toFixed(2) + 'px');
+    }
   }
 
   function respond(event) {
@@ -99,6 +106,7 @@
     clearTimeout(timer);
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
+      parallax(event.clientX, event.clientY);
       light(event.pageX, event.pageY, pulse);
       timer = setTimeout(reset, pulse ? 340 : 580);
     });

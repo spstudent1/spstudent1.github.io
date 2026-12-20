@@ -32,6 +32,8 @@ body {
   pointer-events: none;
   z-index: -1;
   overflow: hidden;
+  perspective: 1100px;
+  transform-style: preserve-3d;
   background:
     radial-gradient(ellipse 43% 55% at 50% 42%, #22206277, transparent 90%),
     radial-gradient(ellipse 68% 58% at 0% 100%, #41228a77, transparent 80%),
@@ -47,13 +49,7 @@ body {
   border-radius: 50%;
   background: hsl(calc(215deg + var(--tint, 0deg)) 85% 82%);
   opacity: .35;
-}
-.sky i[data-shape="circle"] { border-radius: 50%; }
-.sky i[data-shape="four"] {
-  border-radius: 0;
-}
-.sky i[data-shape="five"] {
-  border-radius: 0;
+  transform: translate3d(var(--shift-x, 0px), var(--shift-y, 0px), var(--z, 0px)) scale(var(--scale, 1));
 }
 .sky i > svg {
   position: absolute;
@@ -62,28 +58,17 @@ body {
   height: calc(100% + 10px);
   overflow: visible;
   fill: hsl(calc(215deg + var(--tint, 0deg)) 90% 86%);
-  transform: rotate(var(--turn, 0deg));
+  border-radius: 50%;
 }
 .sky i.medium { opacity: .55; }
 .sky i::after {
   content: "";
   position: absolute;
   inset: -5px;
-  background: hsl(calc(215deg + var(--tint, 0deg)) 90% 88%);
-  opacity: .08;
-  transform: rotate(var(--turn, 0deg)) scale(.55);
-}
-.sky i[data-shape="four"]::after {
-  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
-}
-.sky i[data-shape="five"]::after {
-  inset: -4px;
-  clip-path: polygon(50% 0, 61% 35%, 98% 36%, 69% 58%, 79% 94%, 50% 73%, 21% 94%, 31% 58%, 2% 36%, 39% 35%);
-}
-.sky i[data-shape="circle"]::after {
-  inset: -6px;
   border-radius: 50%;
-  background: radial-gradient(circle, #e5f6ff 0 13%, hsl(calc(215deg + var(--tint, 0deg)) 90% 75% / .5) 25%, transparent 72%);
+  background: radial-gradient(circle, hsl(calc(215deg + var(--tint, 0deg)) 90% 88% / .7), transparent 72%);
+  opacity: .08;
+  transform: scale(.55);
 }
 .sky i.bright::after { opacity: .7; }
 @keyframes twinkle {
@@ -91,8 +76,8 @@ body {
   50% { opacity: 1; }
 }
 @keyframes sparkle {
-  0%, 100% { opacity: .12; transform: rotate(var(--turn, 0deg)) scale(.55); }
-  50% { opacity: .8; transform: rotate(calc(var(--turn, 0deg) + 16deg)) scale(1.28); }
+  0%, 100% { opacity: .12; transform: scale(.55); }
+  50% { opacity: .8; transform: scale(1.28); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .sky i, .sky i::after { transition: opacity .55s ease-out, transform .55s ease-out; }
@@ -102,8 +87,8 @@ body {
   .sky i[data-glow] { animation-play-state: paused; }
   .sky i[data-glow]::after { animation-play-state: paused; }
   .sky i[data-glow="near"]::after { transform: scale(.55); }
-  .sky i[data-glow="close"]::after { transform: rotate(var(--turn, 0deg)) scale(1); }
-  .sky i[data-glow="pulse"]::after { transform: rotate(calc(var(--turn, 0deg) + 18deg)) scale(1.35); }
+  .sky i[data-glow="close"]::after { transform: scale(1); }
+  .sky i[data-glow="pulse"]::after { transform: scale(1.35); }
 }
 
 a, button { color: inherit; text-decoration: none; transition: transform .2s, background-color .2s, box-shadow .2s, border-color .2s; }
