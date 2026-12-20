@@ -22,7 +22,7 @@ body {
   display: grid;
   align-items: center;
   isolation: isolate;
-  padding: 80px 16px max(24svh, 94px);
+  padding: 80px 16px max(15svh, 80px);
 }
 .sky {
   position: absolute;
@@ -33,17 +33,38 @@ body {
   z-index: -1;
   overflow: hidden;
   background:
-    url('assets/stars.svg'),
-    radial-gradient(ellipse 43% 55% at 50% 32%, #22206277, transparent 90%),
-    radial-gradient(ellipse 68% 45% at 0% 86%, #41228a88, transparent 80%),
-    radial-gradient(ellipse 58% 44% at 100% 80%, #19397199, transparent 82%),
+    radial-gradient(ellipse 43% 55% at 50% 42%, #22206277, transparent 90%),
+    radial-gradient(ellipse 68% 58% at 0% 100%, #41228a77, transparent 80%),
+    radial-gradient(ellipse 58% 57% at 100% 100%, #19397188, transparent 82%),
     linear-gradient(#070816, #0c0f2b 75%, #090a1b);
 }
-#waves {
+.sky i {
   position: absolute;
-  inset: auto -5% 0;
-  height: 43%;
-  background: url('assets/wave.svg') center / 100% 100% no-repeat;
+  width: 2px;
+  height: 2px;
+  margin: -1px;
+  border-radius: 50%;
+  background: #c9dcff;
+  opacity: .35;
+}
+.sky i:nth-child(3n) { opacity: .65; }
+.sky i.medium { width: 3px; height: 3px; opacity: .5; }
+.sky i::after {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  background: url('assets/stars.svg') center / contain no-repeat;
+  opacity: 0;
+  transform: scale(.2);
+}
+.sky i.bright { opacity: .8; }
+.sky i.bright::after { opacity: .9; transform: scale(.68); }
+@media (prefers-reduced-motion: no-preference) {
+  .sky i, .sky i::after { transition: opacity .55s ease-out, transform .55s ease-out; }
+  .sky i[data-glow], .sky i[data-glow]::after { transition-duration: .12s; opacity: 1; }
+  .sky i[data-glow="near"]::after { transform: scale(.55); }
+  .sky i[data-glow="close"]::after { transform: scale(1); }
+  .sky i[data-glow="pulse"]::after { transform: scale(1.35); }
 }
 
 a, button { color: inherit; text-decoration: none; transition: transform .2s, background-color .2s, box-shadow .2s, border-color .2s; }
@@ -70,6 +91,8 @@ nav a, form button {
 nav svg { width: 19px; height: 19px; fill: currentColor; }
 main { position: relative; text-align: center; }
 h1 {
+  width: fit-content;
+  margin-inline: auto;
   font-weight: 730;
   font-size: clamp(34px, min(8.7vw, 10.25svh), 98px);
   line-height: 1.09;
@@ -84,6 +107,7 @@ h1 span {
   -webkit-text-fill-color: transparent;
 }
 .intro {
+  width: fit-content;
   max-width: 54ch;
   margin: clamp(14px, 2.4svh, 24px) auto 0;
   font-size: clamp(16px, 1.4vw, 21px);
@@ -208,7 +232,6 @@ dialog .primary { width: 100%; min-height: 46px; }
   .actions { gap: 10px; }
   .primary, .secondary { min-width: 0; min-height: 50px; padding: 0 20px; gap: 8px; font-size: 15px; }
   #status { margin-top: 18px; font-size: 13px; }
-  #waves { height: 36%; }
 }
 @media (max-width: 359px) {
   .actions { flex-direction: column; max-width: 244px; }
@@ -221,7 +244,6 @@ dialog .primary { width: 100%; min-height: 46px; }
   .actions { margin-top: 18px; }
   .primary, .secondary { min-height: 44px; }
   #status { margin-top: 12px; }
-  #waves { height: 28%; }
 }
 @media (max-height: 450px) and (min-width: 440px) {
   body { padding: 16px 16px 48px; }
@@ -233,15 +255,9 @@ dialog .primary { width: 100%; min-height: 46px; }
 @keyframes spin { to { transform: rotate(1turn); } }
 @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
 @keyframes open-dialog { from { transform: translateY(6px) scale(.985); } }
-@keyframes drift {
-  from { transform: translate(-4%, 0); }
-  to { transform: translate(4%, 4%); }
-}
 @media (prefers-reduced-motion: no-preference) {
   main > * { animation: enter .52s ease-out backwards; }
   dialog[open] { animation: open-dialog .18s ease-out; }
-  #waves { animation: drift 14s ease-in-out infinite alternate; }
-  body:has(dialog[open], #connect[data-state="busy"]) #waves { animation-play-state: paused; }
   h1 { animation-delay: 55ms; }
   .intro { animation-delay: 110ms; }
   .actions { animation-delay: 165ms; }

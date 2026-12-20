@@ -1,12 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="370" fill="#cedbff">
-  <g opacity=".35">
-    <circle cx="52" cy="69" r=".8"/><circle cx="304" cy="42" r="1"/>
-    <circle cx="133" cy="241" r="1"/><circle cx="385" cy="183" r=".7"/>
-    <circle cx="479" cy="235" r=".9"/><circle cx="244" cy="135" r=".8"/>
-    <circle cx="160" cy="111" r=".6"/><circle cx="339" cy="310" r=".8"/>
-    <circle cx="41" cy="325" r="1"/><circle cx="539" cy="87" r=".65"/>
-    <circle cx="202" cy="353" r=".6"/><circle cx="301" cy="215" r=".7"/>
-  </g>
-  <path d="M92 161l.7 3.3 3.3.7-3.3.7-.7 3.3-.7-3.3-3.3-.7 3.3-.7z" opacity=".55"/>
-  <circle cx="432" cy="58" r="1.1" opacity=".65"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#d5eeff" stop-opacity=".9"/>
+      <stop offset=".3" stop-color="#94baff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#9880ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="12" cy="12" r="12" fill="url(#glow)"/>
+  <path d="M12 4Q12.7 11.3 20 12Q12.7 12.7 12 20Q11.3 12.7 4 12Q11.3 11.3 12 4" fill="#effaff"/>
 </svg>
