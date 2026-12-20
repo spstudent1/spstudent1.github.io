@@ -13,22 +13,22 @@ async function digest(algorithm, data) {
 
 async function prepare() {
   if (!window.isSecureContext || location.protocol === 'file:') {
-    throw Error('Open this page over HTTPS or localhost.');
+    throw Error('Use the secure link at https://spstudent1.github.io/ to continue.');
   }
   const [source, preview] = await Promise.all(['project.aia', 'preview.json'].map(
     path => fetch(path, {cache: 'no-store'})
   ));
-  if (!source.ok || !preview.ok) throw Error('Missing project.aia or preview.json.');
+  if (!source.ok || !preview.ok) throw Error('The browser files are unavailable. Try again later.');
   const payload = await preview.json();
   if (await digest('SHA-256', await source.arrayBuffer()) !== payload.sha256) {
-    throw Error('The archive changed. Rebuild the preview with prepare.py.');
+    throw Error('The browser files are out of sync. Refresh in a minute.');
   }
   messages = payload.messages;
   if (!/\bCrOS\b/.test(navigator.userAgent) && navigator.userAgentData?.platform !== 'Chrome OS') {
-    show('Open this page on a Chromebook with MIT AI2 Companion installed.');
+    show('Switch to a Chromebook to open Mini Browser.');
     return;
   }
-  show('Ready to connect. Allow Chrome to open Companion when prompted.');
+  show('First time here? Follow the setup guide to install Companion.');
   button.disabled = false;
 }
 
@@ -42,14 +42,16 @@ function end(message) {
     try { active.channel.send('#DONE#'); } catch {}
   }
   active.peer?.close();
-  button.textContent = 'Connect';
+  button.textContent = 'Open browser';
   show(message);
 }
 
 async function connect(s) {
   const {signal} = s.controller;
   const fail = error => {
-    if (session === s) end(s.stage + ' — ' + error.message);
+    if (session !== s) return;
+    console.error(s.stage, error);
+    end(error.name === 'TypeError' ? 'Couldn’t connect. Check your network and try again.' : error.message);
   };
   const stage = (name, detail) => {
     s.stage = name;
@@ -62,11 +64,11 @@ async function connect(s) {
       signal, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
       ...(body ? {method: 'POST', body: JSON.stringify(body)} : {})
     });
-    if (!response.ok) throw Error('MIT signaling returned HTTP ' + response.status);
+    if (!response.ok) throw Error('The connection service returned an error. Code ' + response.status);
     return response.text();
   }
   try {
-    stage('Discovery', 'Waiting for Companion to register with MIT…');
+    stage('Discovery', 'If Chrome asks, choose Open to launch Companion.');
     const code = Array.from(crypto.getRandomValues(new Uint32Array(6)),
       n => String.fromCharCode(97 + n % 26)).join('');
     window.open('intent://comp/' + code + '#Intent;scheme=aicompanion;package=edu.mit.appinventor.aicompanion3;end');
@@ -79,7 +81,7 @@ async function connect(s) {
     }
     signal.throwIfAborted();
     if (String(info.webrtc) !== 'true') throw Error('Update MIT AI2 Companion and try again.');
-    stage('WebRTC', 'Companion found. Establishing the data channel…');
+    stage('WebRTC', 'Connecting to Companion…');
     const url = new URL(info.rendezvous2 || server + '/rendezvous2/');
     if (url.protocol !== 'https:' || !url.hostname.endsWith('.appinventor.mit.edu')) {
       throw Error('Unexpected signaling address.');
@@ -97,10 +99,10 @@ async function connect(s) {
       });
     };
     peer.onconnectionstatechange = () => {
-      if (peer.connectionState === 'failed') fail(Error('WebRTC connection failed.'));
+      if (peer.connectionState === 'failed') fail(Error('Couldn’t connect. Check your network and try again.'));
     };
     channel.onclose = () => { if (session === s) end('Companion disconnected.'); };
-    channel.onerror = () => fail(Error('Data channel error.'));
+    channel.onerror = () => fail(Error('Connection lost. Reopen Companion and try again.'));
     const send = (id, code) => {
       const frame = '(begin (require <com.google.youngandroid.runtime>) (process-repl-input ' +
         id + ' (begin ' + code + ')))';
@@ -110,7 +112,7 @@ async function connect(s) {
     channel.onopen = () => {
       if (signal.aborted) return;
       s.open = true;
-      stage('Runtime', 'Connecting to the Companion runtime…');
+      stage('Runtime', 'Starting Mini Browser…');
       try { send(-1, '(AssetFetcher:loadExtensions "[]")'); } catch (error) { fail(error); }
     };
     let next = 0;
@@ -124,14 +126,14 @@ async function connect(s) {
             throw Error(item.value || 'Companion reported an error.');
           }
           if (next === 0 && item.type === 'extensionsLoaded') {
-            stage('Transfer', 'Loading the screen and event handlers…');
+            stage('Transfer', 'Loading your browser…');
             send(1, messages[next++]);
           } else if (next && item.type === 'return' && Number(item.blockid) === next && item.status === 'OK') {
             if (next < messages.length) send(next + 1, messages[next++]);
             else {
               clearTimeout(s.timer);
               s.stage = 'Live preview';
-              show('Companion confirmed that Screen1 initialized. Keep this tab open.');
+              show('You’re connected. Switch to Companion to start browsing.');
               button.textContent = 'Disconnect';
             }
           }
@@ -163,12 +165,15 @@ async function connect(s) {
 }
 
 button.onclick = () => {
-  if (session) return end('Session ended. Close Companion before reconnecting.');
-  button.textContent = 'Cancel connection';
+  if (session) return end('Close Companion before opening Mini Browser again.');
+  button.textContent = 'Cancel';
   session = {controller: new AbortController()};
   connect(session);
 };
 // Intentionally no pagehide/unload handler: closing this site must not kill the
 // Companion app. Real MIT App Inventor leaves the Companion running until the
 // user disconnects from within it. The Disconnect button above ends the session.
-prepare().catch(error => show(error.message));
+prepare().catch(error => {
+  console.error(error);
+  show(error.name === 'Error' ? error.message : 'Couldn’t load Mini Browser. Refresh to try again.');
+});

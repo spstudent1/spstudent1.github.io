@@ -48,27 +48,29 @@ a { color: inherit; }
 .social-link i { font-size: 18px; }
 .social-link:hover { background: var(--surface); border-color: var(--purple); transform: translateY(-2px); }
 
-.hero { padding: 72px 0 48px; text-align: center; }
-.hero h1 { margin: 0 0 16px; font: 800 clamp(34px, 7vw, 56px)/1.1 Manrope, "DM Sans", sans-serif; letter-spacing: -.04em; color: var(--ink); }
-.hero .intro { margin: 0 0 26px; color: var(--muted); font-size: 16px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.6; text-align: center; }
+.hero { padding: clamp(108px, 17vh, 180px) 0 48px; text-align: center; }
+.hero h1 { margin: 0 0 16px; font: 800 clamp(38px, 8vw, 62px)/1.1 Manrope, "DM Sans", sans-serif; letter-spacing: -.04em; color: var(--ink); }
+.hero h1 span { color: var(--purple); }
+.hero .intro { text-wrap: balance; margin: 0 0 26px; color: var(--muted); font-size: 16px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.6; text-align: center; }
 .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
 .button {
   min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   padding: 0 22px; border: 1px solid transparent; border-radius: 10px; text-decoration: none;
-  font: 700 14px Manrope, "DM Sans", sans-serif; cursor: pointer; transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+  font: 700 15px Manrope, "DM Sans", sans-serif; cursor: pointer; transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
 }
-.button:hover { transform: translateY(-2px); }
-.button-primary { color: #fff; background: var(--purple); box-shadow: 0 10px 20px #89b4fa22; border-color: var(--purple); }
+.button:not(:disabled):hover { transform: translateY(-2px); }
+.button-primary { color: var(--card); background: var(--purple); box-shadow: 0 10px 20px #89b4fa22; border-color: var(--purple); }
 .button-primary:hover { background: #74c7ec; }
-.button-primary:disabled { opacity: .5; cursor: not-allowed; background: #45475a; border-color: #45475a; box-shadow: none; }
-.button-ghost { color: var(--ink); background: transparent; border-color: var(--line); }
+.button-primary:disabled { color: var(--ink); cursor: not-allowed; background: #45475a; border-color: #45475a; box-shadow: none; }
+.button-ghost { color: var(--ink); background: var(--surface); border-color: #585b70; }
+:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
 .button-ghost:hover { background: var(--surface); border-color: var(--ink); }
 
-#status { margin: 0 0 0; min-height: 3.4em; overflow-wrap: anywhere; color: var(--muted); font-size: 14px; text-align: center; }
+#status { margin: 0 auto; min-height: 3.4em; overflow-wrap: anywhere; color: var(--muted); font-size: 14px; text-align: center; }
 
 @media (max-width: 600px) {
   .page-shell { padding: 0 18px; }
-  .hero { padding: 56px 0 32px; }
+  .hero { padding: 104px 0 32px; }
   .top-right { top: 16px; right: 16px; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .button { justify-content: center; }
