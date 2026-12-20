@@ -57,7 +57,6 @@ body {
   width: calc(100% + 10px);
   height: calc(100% + 10px);
   overflow: visible;
-  fill: hsl(calc(215deg + var(--tint, 0deg)) 90% 86%);
   border-radius: 50%;
 }
 .sky i.medium { opacity: .28; }
@@ -79,10 +78,15 @@ body {
   0%, 100% { opacity: .04; transform: scale(.55); }
   50% { opacity: .2; transform: scale(1.28); }
 }
+@keyframes particle-drift {
+  from { translate: 0 0; }
+  to { translate: var(--drift-x) var(--drift-y); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .sky i, .sky i::after { transition: opacity .55s ease-out, transform .55s ease-out; }
   .sky i.twinkle { animation: twinkle var(--duration, 6s) ease-in-out var(--delay, 0s) infinite; }
   .sky i.twinkle::after { animation: sparkle var(--duration, 6s) ease-in-out var(--delay, 0s) infinite; }
+  .sky i.drift > svg { animation: particle-drift var(--drift-duration) ease-in-out var(--drift-delay) infinite alternate; }
   .sky i[data-glow], .sky i[data-glow]::after { transition-duration: .12s; opacity: 1; }
   .sky i[data-glow] { animation: none; }
   .sky i[data-glow]::after { animation: none; }
@@ -92,7 +96,7 @@ body {
   .sky i[data-glow="near"] { opacity: .62; filter: drop-shadow(0 0 3px #8feaff88); }
   .sky i[data-glow="close"] { opacity: 1; filter: drop-shadow(0 0 7px #8feaffcc); }
   .sky i[data-glow="pulse"] { opacity: 1; filter: drop-shadow(0 0 10px #a8eeff); }
-  .sky i[data-glow] > svg { fill: #f4fcff; }
+  .sky i[data-glow] > svg circle { fill: #f4fcff; }
   .sky i[data-glow="near"]::after { opacity: .38; }
   .sky i[data-glow="close"]::after { opacity: .9; transform: scale(1.7); }
   .sky i[data-glow="pulse"]::after { opacity: 1; transform: scale(2); }
