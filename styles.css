@@ -4,9 +4,7 @@
   --surface: #2a2a3c;
   --ink: #cdd6f4;
   --muted: #a6adc8;
-  --green: #477b5d;
   --purple: #89b4fa;
-  --purple-dark: #74c7ec;
   --line: #313244;
   --card: #181825;
 }
@@ -25,7 +23,30 @@ html, body {
 
 a { color: inherit; }
 
-.page-shell { max-width: 720px; margin: 0 auto; padding: 0 24px; min-height: 100vh; display: flex; flex-direction: column; }
+.page-shell { max-width: 720px; margin: 0 auto; padding: 0 24px; min-height: 100vh; display: flex; flex-direction: column; position: relative; }
+
+.top-right {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--card);
+  box-shadow: 0 2px 6px #0000000a;
+}
+.social-link i { font-size: 18px; }
+.social-link:hover { background: var(--surface); border-color: var(--purple); transform: translateY(-2px); }
 
 .hero { padding: 72px 0 48px; text-align: center; }
 .hero h1 { margin: 0 0 16px; font: 800 clamp(34px, 7vw, 56px)/1.1 Manrope, "DM Sans", sans-serif; letter-spacing: -.04em; color: var(--ink); }
@@ -45,15 +66,10 @@ a { color: inherit; }
 
 #status { margin: 0 0 0; min-height: 3.4em; overflow-wrap: anywhere; color: var(--muted); font-size: 14px; }
 
-.site-footer { border-top: 1px solid var(--line); padding: 34px 0 30px; color: var(--muted); text-align: center; margin-top: auto; }
-.socials { display: flex; gap: 16px; justify-content: center; }
-.socials a { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; background: var(--card); box-shadow: 0 2px 6px #0000000a; }
-.socials a svg { width: 24px; height: 24px; fill: none; }
-.socials a:hover { background: var(--surface); border-color: var(--purple); transform: translateY(-2px); }
-
 @media (max-width: 600px) {
   .page-shell { padding: 0 18px; }
   .hero { padding: 56px 0 32px; }
+  .top-right { top: 16px; right: 16px; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .button { justify-content: center; }
 }
