@@ -35,6 +35,23 @@
       const el = document.createElement('i');
       const kind = random();
       el.dataset.shape = kind < .4 ? 'circle' : kind < .76 ? 'four' : 'five';
+      const shape = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      shape.setAttribute('viewBox', '0 0 100 100');
+      shape.setAttribute('aria-hidden', 'true');
+      if (el.dataset.shape === 'circle') {
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', '50');
+        circle.setAttribute('cy', '50');
+        circle.setAttribute('r', '38');
+        shape.append(circle);
+      } else {
+        const point = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        point.setAttribute('d', el.dataset.shape === 'four'
+          ? 'M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39Z'
+          : 'M50 2 62 37 98 38 70 60 80 96 50 75 20 96 30 60 2 38 38 37Z');
+        shape.append(point);
+      }
+      el.append(shape);
       const sizeDefault = 1.8 + random() * 1.4;
       const sizeMax = 4.8 + random() * 2.4;
       const size = sizeDefault + random() * (sizeMax - sizeDefault);

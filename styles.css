@@ -51,11 +51,18 @@ body {
 .sky i[data-shape="circle"] { border-radius: 50%; }
 .sky i[data-shape="four"] {
   border-radius: 0;
-  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
 }
 .sky i[data-shape="five"] {
   border-radius: 0;
-  clip-path: polygon(50% 0, 61% 35%, 98% 36%, 69% 58%, 79% 94%, 50% 73%, 21% 94%, 31% 58%, 2% 36%, 39% 35%);
+}
+.sky i > svg {
+  position: absolute;
+  inset: -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 10px);
+  overflow: visible;
+  fill: hsl(calc(215deg + var(--tint, 0deg)) 90% 86%);
+  transform: rotate(var(--turn, 0deg));
 }
 .sky i.medium { opacity: .55; }
 .sky i::after {
