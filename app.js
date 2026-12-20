@@ -1,7 +1,13 @@
 const button = document.querySelector('#connect');
 const statusLine = document.querySelector('#status');
 const server = 'https://rendezvous.appinventor.mit.edu';
-const show = message => statusLine.textContent = message;
+const label = button.querySelector('span');
+const chromebook = /\bCrOS\b/.test(navigator.userAgent) || navigator.userAgentData?.platform === 'Chrome OS';
+const show = (message, state = 'idle') => {
+  statusLine.textContent = message;
+  statusLine.dataset.state = state;
+  button.dataset.state = state;
+};
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 let session;
 let messages;
@@ -12,6 +18,12 @@ async function digest(algorithm, data) {
 }
 
 async function prepare() {
+  if (!chromebook) {
+    button.setAttribute('aria-haspopup', 'dialog');
+    show('Chromebook required', 'device');
+    button.disabled = false;
+    return;
+  }
   if (!window.isSecureContext || location.protocol === 'file:') {
     throw Error('Use the secure link at https://spstudent1.github.io/ to continue.');
   }
@@ -24,11 +36,7 @@ async function prepare() {
     throw Error('The browser files are out of sync. Refresh in a minute.');
   }
   messages = payload.messages;
-  if (!/\bCrOS\b/.test(navigator.userAgent) && navigator.userAgentData?.platform !== 'Chrome OS') {
-    show('Switch to a Chromebook to open MIT AI2 Browser.');
-    return;
-  }
-  show('First time here? Follow the setup guide to install Companion.');
+  show('Ready to connect', 'ready');
   button.disabled = false;
 }
 
@@ -42,7 +50,7 @@ function end(message) {
     try { active.channel.send('#DONE#'); } catch {}
   }
   active.peer?.close();
-  button.textContent = 'Connect';
+  label.textContent = 'Connect';
   show(message);
 }
 
@@ -55,7 +63,7 @@ async function connect(s) {
   };
   const stage = (name, detail) => {
     s.stage = name;
-    show(detail);
+    show(detail, 'busy');
     clearTimeout(s.timer);
     s.timer = setTimeout(() => fail(Error('Timed out. Close Companion and reconnect.')), 60000);
   };
@@ -68,7 +76,7 @@ async function connect(s) {
     return response.text();
   }
   try {
-    stage('Discovery', 'If Chrome asks, choose Open to launch Companion.');
+    stage('Discovery', 'Choose Open if Chrome asks to launch Companion.');
     const code = Array.from(crypto.getRandomValues(new Uint32Array(6)),
       n => String.fromCharCode(97 + n % 26)).join('');
     window.open('intent://comp/' + code + '#Intent;scheme=aicompanion;package=edu.mit.appinventor.aicompanion3;end');
@@ -133,8 +141,8 @@ async function connect(s) {
             else {
               clearTimeout(s.timer);
               s.stage = 'Live preview';
-              show('You’re connected. Switch to Companion to start browsing.');
-              button.textContent = 'Disconnect';
+              show('Connected. Switch to Companion to start browsing.', 'ready');
+              label.textContent = 'Disconnect';
             }
           }
         }
@@ -164,9 +172,36 @@ async function connect(s) {
   } catch (error) { if (!s.open) fail(error); }
 }
 
+const dialog = document.querySelector('dialog');
+const link = dialog.querySelector('input');
+const feedback = document.querySelector('#copied');
+link.value = location.origin + location.pathname;
+link.onclick = () => link.select();
+document.querySelector('#copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(link.value);
+    feedback.textContent = 'Link copied';
+  } catch {
+    link.focus();
+    link.select();
+    feedback.textContent = 'Copy the selected link.';
+  }
+};
+dialog.onclick = event => {
+  if (event.target !== dialog) return;
+  const bounds = dialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+};
+
 button.onclick = () => {
+  if (!chromebook) {
+    feedback.textContent = '';
+    dialog.showModal();
+    return;
+  }
   if (session) return end('Close Companion before reconnecting.');
-  button.textContent = 'Cancel';
+  label.textContent = 'Cancel';
   session = {controller: new AbortController()};
   connect(session);
 };

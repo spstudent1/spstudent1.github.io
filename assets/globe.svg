@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="glass" cx=".28" cy=".17" r=".9">
+      <stop stop-color="#cafaff"/>
+      <stop offset=".28" stop-color="#70caff"/>
+      <stop offset=".58" stop-color="#6663fc"/>
+      <stop offset=".84" stop-color="#5220bf"/>
+      <stop offset="1" stop-color="#bd8dff"/>
+    </radialGradient>
+    <linearGradient id="edge" x1=".18" y1=".05" x2=".8" y2="1">
+      <stop stop-color="#faffff"/>
+      <stop offset=".6" stop-color="#c7c2fe" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#f4d7ff"/>
+    </linearGradient>
+    <linearGradient id="orbit">
+      <stop stop-color="#bdacff"/>
+      <stop offset=".45" stop-color="#fff"/>
+      <stop offset="1" stop-color="#9bdfff"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-24 64 64)">
+    <ellipse cx="64" cy="64" rx="64" ry="17" stroke="url(#orbit)" stroke-width="2.5"/>
+    <circle cx="64" cy="64" r="44" fill="url(#glass)" stroke="url(#edge)" stroke-width="2.5"/>
+    <g stroke="url(#edge)" stroke-width="2.3">
+      <ellipse cx="64" cy="64" rx="20" ry="44"/>
+      <path d="M26 42Q64 62 102 42 M26 86Q64 105 102 86 M20 64Q64 84 108 64"/>
+    </g>
+    <path d="M0 64C0 88 128 88 128 64" stroke="#3a1c9e" stroke-width="6" opacity=".35"/>
+    <path d="M0 63C0 86 128 86 128 63" stroke="url(#orbit)" stroke-width="3.5"/>
+  </g>
+  <path d="M103 7Q104 20 116 21Q104 22 103 35Q101 22 89 21Q101 20 103 7" fill="#edfbff"/>
+  <path d="M23 90Q24 98 32 99Q24 100 23 108Q22 100 14 99Q22 98 23 90" fill="#e6d5ff"/>
+</svg>
