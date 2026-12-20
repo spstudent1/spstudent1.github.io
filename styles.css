@@ -69,12 +69,6 @@ nav a, form button {
 }
 nav svg { width: 19px; height: 19px; fill: currentColor; }
 main { position: relative; text-align: center; }
-.globe {
-  display: block;
-  width: clamp(86px, 13.6svh, 138px);
-  height: auto;
-  margin: 0 auto clamp(17px, 2.4svh, 26px);
-}
 h1 {
   font-weight: 730;
   font-size: clamp(34px, min(8.7vw, 10.25svh), 98px);
@@ -213,7 +207,6 @@ dialog .primary { width: 100%; min-height: 46px; }
   .intro { max-width: 31ch; font-size: 16px; }
   .actions { gap: 10px; }
   .primary, .secondary { min-width: 0; min-height: 50px; padding: 0 20px; gap: 8px; font-size: 15px; }
-  .globe { width: clamp(82px, 24vw, 110px); }
   #status { margin-top: 18px; font-size: 13px; }
   #waves { height: 36%; }
 }
@@ -223,7 +216,6 @@ dialog .primary { width: 100%; min-height: 46px; }
 }
 @media (max-height: 600px) {
   body { padding: 68px 16px max(12svh, 48px); }
-  .globe { width: 64px; margin-bottom: 10px; }
   h1 { font-size: min(10vw, 50px); }
   .intro { margin-top: 10px; font-size: 15px; }
   .actions { margin-top: 18px; }
@@ -236,7 +228,6 @@ dialog .primary { width: 100%; min-height: 46px; }
   nav { top: 12px; right: 14px; gap: 6px; }
   nav a { width: 34px; height: 34px; }
   .intro { max-width: none; }
-  .globe { width: min(16svh, 64px); }
   h1 { font-size: min(12svh, 50px); }
 }
 @keyframes spin { to { transform: rotate(1turn); } }
