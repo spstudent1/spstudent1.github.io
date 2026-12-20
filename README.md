@@ -1,10 +1,6 @@
-# Chromebook Companion — https://spstudent1.github.io
+# Chromebook Companion
 
 Live site: https://spstudent1.github.io/
-
-Extract the ZIP and serve `index.html`, `styles.css`, `app.js`, `project.aia` and `preview.json` together on an HTTPS static host. A subdirectory works. For local use on the Chromebook itself, run `python3 -m http.server 8000 --bind 127.0.0.1` in this folder and visit http://localhost:8000 in Chrome.
-
-Install MIT AI2 Companion, choose **Connect → Chromebook**, and allow the app to open. Keep the tab open. After initialization, look for the project's “moot up” dialog, dismiss it and try the navigation buttons. Disconnect from the page when done. Close Companion fully before retrying a failed session.
 
 ## What runs
 
