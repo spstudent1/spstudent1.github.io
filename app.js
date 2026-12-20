@@ -168,5 +168,7 @@ button.onclick = () => {
   session = {controller: new AbortController()};
   connect(session);
 };
-window.addEventListener('pagehide', () => end('Session ended.'));
+// Intentionally no pagehide/unload handler: closing this site must not kill the
+// Companion app. Real MIT App Inventor leaves the Companion running until the
+// user disconnects from within it. The Disconnect button above ends the session.
 prepare().catch(error => show(error.message));
