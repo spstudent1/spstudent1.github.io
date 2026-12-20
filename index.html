@@ -9,14 +9,6 @@
 </head>
 <body>
   <main class="page-shell">
-    <header class="topbar">
-      <div class="brand" aria-label="AI App Inventor Live preview">
-        <span class="brand-name">AI App Inventor</span>
-        <span class="brand-sub">Live preview</span>
-      </div>
-      <span class="static-badge" id="cros-badge"><i></i> ChromeOS</span>
-    </header>
-
     <section class="hero" id="top">
       <div class="hero-copy">
         <h1>Open a mini browser on your Chromebook</h1>
@@ -61,16 +53,5 @@
     </footer>
   </main>
   <script src="app.js"></script>
-  <script>
-    (function () {
-      const isCrOS = /\bCrOS\b/.test(navigator.userAgent || '')
-        || navigator.userAgentData?.platform === 'Chrome OS';
-      const badge = document.getElementById('cros-badge');
-      const dot = badge.querySelector('i');
-      badge.innerHTML = '<i></i> ' + (isCrOS ? 'On ChromeOS' : 'Not on ChromeOS');
-      badge.querySelector('i').style.background = isCrOS ? '#2e7d32' : '#9aa096';
-      badge.querySelector('i').style.boxShadow = '0 0 0 4px ' + (isCrOS ? '#2e7d3222' : '#9aa09622');
-    })();
-  </script>
 </body>
 </html>
