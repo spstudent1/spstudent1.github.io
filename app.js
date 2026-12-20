@@ -42,7 +42,7 @@ function end(message) {
     try { active.channel.send('#DONE#'); } catch {}
   }
   active.peer?.close();
-  button.textContent = 'Connect → Chromebook';
+  button.textContent = 'Connect';
   show(message);
 }
 
