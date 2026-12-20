@@ -105,11 +105,11 @@ footer { min-height: 57px; display: flex; align-items: center; justify-content: 
 footer a { color: var(--green); text-decoration: none; }
 footer a:hover { text-decoration: underline; }
 
-.footer-right { display: flex; align-items: center; gap: 18px; }
-.socials { display: flex; gap: 10px; }
-.socials a { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 7px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; background: var(--card); }
-.socials a svg { width: 15px; height: 15px; }
-.socials a:hover { background: var(--lime); border-color: var(--lime); }
+.site-footer { border-top: 1px solid var(--line); padding: 30px 0 24px; color: var(--ink); }
+.socials { display: flex; gap: 16px; justify-content: center; }
+.socials a { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; background: var(--card); box-shadow: 0 2px 6px #0000000a; }
+.socials a svg { width: 19px; height: 19px; }
+.socials a:hover { background: var(--lime); border-color: var(--lime); transform: translateY(-2px); }
 
 @media (max-width: 760px) {
   .page-shell { padding: 0 20px; }
