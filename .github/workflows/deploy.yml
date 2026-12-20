@@ -21,10 +21,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - name: Clone repository (SHA-256 object format)
+        run: |
+          git config --global extensions.objectFormat sha256
+          git clone --depth=1 https://x-access-token:${{ github.token }}@github.com/spstudent1/spstudent1.github.io.git .
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
