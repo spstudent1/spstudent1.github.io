@@ -245,9 +245,12 @@ dialog .primary { width: 100%; min-height: 46px; }
 }
 @keyframes spin { to { transform: rotate(1turn); } }
 @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
+@keyframes open-dialog { from { transform: translateY(6px) scale(.985); } }
 @keyframes float { 50% { transform: translateY(-5px) rotate(3deg); } }
 @media (prefers-reduced-motion: no-preference) {
-  main > *, dialog[open] { animation: enter .52s ease-out backwards; }
+  main > * { animation: enter .52s ease-out backwards; }
+  dialog[open] { animation: open-dialog .18s ease-out; }
+  body:has(dialog[open]) .globe { animation-play-state: paused; }
   .globe { animation: enter .5s ease-out backwards, float 6s ease-in-out .5s infinite; }
   h1 { animation-delay: 55ms; }
   .intro { animation-delay: 110ms; }

@@ -3,6 +3,7 @@
   const stars = document.querySelector('#stars').getContext('2d');
   const waves = document.querySelector('#waves').getContext('2d');
   const status = document.querySelector('#status');
+  const dialog = document.querySelector('dialog');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (!stars || !waves) return;
   let width, height, spectrum, frame, previous = 0, time = 0;
@@ -94,7 +95,7 @@
     spectrum.addColorStop(.76, '#387fff');
     spectrum.addColorStop(1, '#54daff');
     paint();
-    if (!reduced.matches) frame = requestAnimationFrame(animate);
+    if (!reduced.matches && !dialog.open) frame = requestAnimationFrame(animate);
   }
 
   function keepTextClear() {
@@ -109,6 +110,7 @@
   layout.observe(document.querySelector('main'));
   layout.observe(waves.canvas);
   new ResizeObserver(refresh).observe(document.body);
+  new MutationObserver(refresh).observe(dialog, {attributes: true, attributeFilter: ['open']});
   reduced.addEventListener('change', refresh);
   document.addEventListener('visibilitychange', refresh);
   refresh();
