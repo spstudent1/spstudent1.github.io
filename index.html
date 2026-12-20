@@ -14,7 +14,7 @@
         <span class="brand-mark" aria-hidden="true">AI</span>
         <span>App Inventor <strong>Live preview</strong></span>
       </a>
-      <span class="static-badge"><i></i> ChromeOS</span>
+      <span class="static-badge" id="cros-badge"><i></i> ChromeOS</span>
     </header>
 
     <section class="hero" id="top">
@@ -52,5 +52,16 @@
     </footer>
   </main>
   <script src="app.js"></script>
+  <script>
+    (function () {
+      const isCrOS = /\bCrOS\b/.test(navigator.userAgent || '')
+        || navigator.userAgentData?.platform === 'Chrome OS';
+      const badge = document.getElementById('cros-badge');
+      const dot = badge.querySelector('i');
+      badge.innerHTML = '<i></i> ' + (isCrOS ? 'On ChromeOS' : 'Not on ChromeOS');
+      badge.querySelector('i').style.background = isCrOS ? '#2e7d32' : '#9aa096';
+      badge.querySelector('i').style.boxShadow = '0 0 0 4px ' + (isCrOS ? '#2e7d3222' : '#9aa09622');
+    })();
+  </script>
 </body>
 </html>
