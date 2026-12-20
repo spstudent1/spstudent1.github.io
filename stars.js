@@ -28,21 +28,26 @@
       };
       const x = random() * width;
       const y = random() * height;
-      const size = random();
+      const brightness = random();
       if (clearAreas.some(box =>
         x + left > box.left - 15 && x + left < box.right + 15 &&
         y + top > box.top - 17 && y + top < box.bottom + 17)) continue;
       const el = document.createElement('i');
       const kind = random();
       el.dataset.shape = kind < .4 ? 'circle' : kind < .76 ? 'four' : 'five';
+      const sizeDefault = 1.8 + random() * 1.4;
+      const sizeMax = 4.8 + random() * 2.4;
+      const size = sizeDefault + random() * (sizeMax - sizeDefault);
       el.style.setProperty('--turn', Math.round(random() * 359) + 'deg');
       el.style.setProperty('--tint', Math.round(random() * 52 - 26) + 'deg');
-      el.style.setProperty('--size', (2 + random() * 2.2).toFixed(1) + 'px');
+      el.style.setProperty('--size-default', sizeDefault.toFixed(1) + 'px');
+      el.style.setProperty('--size-max', sizeMax.toFixed(1) + 'px');
       el.style.setProperty('--delay', (-random() * 9).toFixed(2) + 's');
       el.style.setProperty('--duration', (4.5 + random() * 4).toFixed(2) + 's');
       if (random() < .22) el.classList.add('twinkle');
-      if (size > .9) el.classList.add('bright');
-      else if (size > .66) el.classList.add('medium');
+      if (brightness > .9) el.classList.add('bright');
+      else if (brightness > .66) el.classList.add('medium');
+      el.style.setProperty('--size', size.toFixed(1) + 'px');
       el.style.left = x + 'px';
       el.style.top = y + 'px';
       fragment.append(el);
