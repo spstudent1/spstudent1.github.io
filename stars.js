@@ -10,25 +10,39 @@
   function populate() {
     const {width, height, left, top} = sky.getBoundingClientRect();
     if (!width || !height) return;
-    const count = Math.min(360, Math.ceil(width * height / (width < 600 ? 4150 : 5700)));
+    const count = Math.min(360, Math.ceil(width * height / 5700));
     const clearAreas = [...document.querySelectorAll('nav, h1, .intro, .actions > *, #status')]
       .map(element => element.getBoundingClientRect());
-    let seed = 731;
-    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const cols = Math.max(1, Math.round(Math.sqrt(count * width / height)));
-    const rows = Math.max(1, Math.round(count / cols));
     const fragment = document.createDocumentFragment();
     stars.length = 0;
-    for (let i = 0; i < rows * cols; i++) {
-      const x = (i % cols + .1 + .8 * random()) * width / cols;
-      const y = (Math.floor(i / cols) + .1 + .8 * random()) * height / rows;
+    for (let i = 0; i < count; i++) {
+      // Each point gets its own deterministic sequence so viewport dimensions
+      // change only the scale and count, not the field's overall character.
+      let seed = (731 + i) >>> 0;
+      const random = () => {
+        seed = (seed + 0x6D2B79F5) >>> 0;
+        let value = seed;
+        value = Math.imul(value ^ value >>> 15, value | 1);
+        value ^= value + Math.imul(value ^ value >>> 7, value | 61);
+        return ((value ^ value >>> 14) >>> 0) / 4294967296;
+      };
+      const x = random() * width;
+      const y = random() * height;
       const size = random();
       if (clearAreas.some(box =>
         x + left > box.left - 15 && x + left < box.right + 15 &&
         y + top > box.top - 17 && y + top < box.bottom + 17)) continue;
       const el = document.createElement('i');
-      if (size > .9) el.className = 'bright';
-      else if (size > .66) el.className = 'medium';
+      const kind = random();
+      el.dataset.shape = kind < .4 ? 'circle' : kind < .76 ? 'four' : 'five';
+      el.style.setProperty('--turn', Math.round(random() * 359) + 'deg');
+      el.style.setProperty('--tint', Math.round(random() * 52 - 26) + 'deg');
+      el.style.setProperty('--size', (2 + random() * 2.2).toFixed(1) + 'px');
+      el.style.setProperty('--delay', (-random() * 9).toFixed(2) + 's');
+      el.style.setProperty('--duration', (4.5 + random() * 4).toFixed(2) + 's');
+      if (random() < .22) el.classList.add('twinkle');
+      if (size > .9) el.classList.add('bright');
+      else if (size > .66) el.classList.add('medium');
       el.style.left = x + 'px';
       el.style.top = y + 'px';
       fragment.append(el);

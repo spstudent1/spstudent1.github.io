@@ -19,6 +19,7 @@ async function digest(algorithm, data) {
 
 async function prepare() {
   if (!chromebook) {
+    label.textContent = 'Unsupported';
     button.setAttribute('aria-haspopup', 'dialog');
     show('Chromebook required', 'device');
     button.disabled = false;
