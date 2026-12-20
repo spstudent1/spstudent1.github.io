@@ -4,11 +4,32 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1e1e2e">
-    <title>Mini Browser for Chromebook</title>
+    <title>MIT AI2 Browser</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <div class="waves" aria-hidden="true">
+      <svg viewBox="0 0 1200 360" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <linearGradient id="tide" x2="0" y2="1">
+            <stop stop-color="currentColor" stop-opacity=".38"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity=".03"/>
+          </linearGradient>
+          <g id="swell">
+            <path d="M0 100 C220 100 325 8 560 8 S990 100 1200 100 V370 H0Z" fill="url(#tide)"/>
+            <path d="M0 100 C220 100 325 8 560 8 S990 100 1200 100" fill="none" stroke="currentColor" stroke-opacity=".6"/>
+          </g>
+        </defs>
+        <use href="#swell"/><use href="#swell" x="1200"/>
+      </svg>
+      <svg viewBox="0 0 1200 360" preserveAspectRatio="none" focusable="false">
+        <use href="#swell" y="54"/><use href="#swell" x="1200" y="54"/>
+      </svg>
+      <svg viewBox="0 0 1200 360" preserveAspectRatio="none" focusable="false">
+        <use href="#swell" y="126"/><use href="#swell" x="1200" y="126"/>
+      </svg>
+    </div>
     <div class="top-right">
       <a href="https://github.com/spstudent1" class="social-link" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
       <a href="https://instagram.com/evrett.the1nonly" class="social-link" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
@@ -18,10 +39,10 @@
     <main class="page-shell">
       <section class="hero" id="top">
         <div class="hero-copy">
-          <h1>Mini <span>Browser</span></h1>
+          <h1>MIT AI2 <span>Browser</span></h1>
           <p class="intro">Opens in MIT AI2 Companion on your Chromebook.</p>
           <div class="hero-actions">
-            <button class="button button-primary" type="button" id="connect" disabled>Open browser</button>
+            <button class="button button-primary" type="button" id="connect" disabled>Connect</button>
             <a class="button button-ghost" href="https://docs.google.com/document/d/1nFcEFN1XdT4VRsiKg1Dfw08l0R0mxWai0qH1CiEiIkg/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Setup guide ↗</a>
           </div>
           <p id="status" class="intro muted" role="status">Getting ready…</p>

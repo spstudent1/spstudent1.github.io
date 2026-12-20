@@ -25,7 +25,7 @@ async function prepare() {
   }
   messages = payload.messages;
   if (!/\bCrOS\b/.test(navigator.userAgent) && navigator.userAgentData?.platform !== 'Chrome OS') {
-    show('Switch to a Chromebook to open Mini Browser.');
+    show('Switch to a Chromebook to open MIT AI2 Browser.');
     return;
   }
   show('First time here? Follow the setup guide to install Companion.');
@@ -42,7 +42,7 @@ function end(message) {
     try { active.channel.send('#DONE#'); } catch {}
   }
   active.peer?.close();
-  button.textContent = 'Open browser';
+  button.textContent = 'Connect';
   show(message);
 }
 
@@ -112,7 +112,7 @@ async function connect(s) {
     channel.onopen = () => {
       if (signal.aborted) return;
       s.open = true;
-      stage('Runtime', 'Starting Mini Browser…');
+      stage('Runtime', 'Starting MIT AI2 Browser…');
       try { send(-1, '(AssetFetcher:loadExtensions "[]")'); } catch (error) { fail(error); }
     };
     let next = 0;
@@ -165,7 +165,7 @@ async function connect(s) {
 }
 
 button.onclick = () => {
-  if (session) return end('Close Companion before opening Mini Browser again.');
+  if (session) return end('Close Companion before reconnecting.');
   button.textContent = 'Cancel';
   session = {controller: new AbortController()};
   connect(session);
@@ -175,5 +175,5 @@ button.onclick = () => {
 // user disconnects from within it. The Disconnect button above ends the session.
 prepare().catch(error => {
   console.error(error);
-  show(error.name === 'Error' ? error.message : 'Couldn’t load Mini Browser. Refresh to try again.');
+  show(error.name === 'Error' ? error.message : 'Couldn’t load MIT AI2 Browser. Refresh to try again.');
 });

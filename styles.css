@@ -75,3 +75,60 @@ a { color: inherit; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .button { justify-content: center; }
 }
+
+body {
+  position: relative;
+  background: radial-gradient(ellipse at 50% 100%, #30335a, transparent 65%), var(--bg);
+}
+.waves {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(110px, 40vh, 540px);
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black 18%);
+}
+.waves svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: #9582f5;
+  transform: translateX(-12%);
+  animation: drift 32s linear -4s infinite;
+}
+.waves svg:nth-child(2) {
+  color: #628df7;
+  transform: translateX(-62%);
+  animation: drift 24s linear -9s infinite reverse;
+}
+.waves svg:nth-child(3) {
+  color: #69d1ed;
+  transform: translateX(-35%);
+  animation: drift 18s linear -6s infinite;
+}
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-copy > * { animation: rise .55s ease-out backwards; }
+.hero-copy > .intro { animation-delay: .08s; }
+.hero-actions { animation-delay: .16s; }
+.hero-copy > #status { animation-delay: .24s; }
+.social-link { transition: transform .2s, background .2s, border-color .2s; }
+.button-primary:enabled:hover { box-shadow: 0 8px 28px #74c7ec44; }
+.button:not(:disabled):active { transform: scale(.97); }
+@media (max-height: 680px) {
+  .waves { height: 28vh; }
+  .hero { padding-bottom: 22vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .waves svg, .hero-copy > * { animation: none; }
+  .button, .social-link { transition: none; }
+  .button:not(:disabled):is(:hover, :active), .social-link:hover { transform: none; }
+}
