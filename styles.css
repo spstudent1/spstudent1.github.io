@@ -24,29 +24,26 @@ body {
   isolation: isolate;
   padding: 80px 16px max(24svh, 94px);
 }
-.sky, canvas {
+.sky {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-.sky {
   z-index: -1;
   overflow: hidden;
   background:
+    url('assets/stars.svg'),
     radial-gradient(ellipse 43% 55% at 50% 32%, #22206277, transparent 90%),
     radial-gradient(ellipse 68% 45% at 0% 86%, #41228a88, transparent 80%),
     radial-gradient(ellipse 58% 44% at 100% 80%, #19397199, transparent 82%),
     linear-gradient(#070816, #0c0f2b 75%, #090a1b);
 }
 #waves {
-  top: auto;
-  height: 47%;
-  /* Keep the crests at the sides and fade the center behind status messages. */
-  mask-image:
-    linear-gradient(to bottom, transparent var(--safe, 25%), black calc(var(--safe, 25%) + 55px)),
-    linear-gradient(to right, black, transparent var(--side, 30%), transparent calc(100% - var(--side, 30%)), black);
+  position: absolute;
+  inset: auto -5% 0;
+  height: 43%;
+  background: url('assets/wave.svg') center / 100% 100% no-repeat;
 }
 
 a, button { color: inherit; text-decoration: none; transition: transform .2s, background-color .2s, box-shadow .2s, border-color .2s; }
@@ -77,7 +74,6 @@ main { position: relative; text-align: center; }
   width: clamp(86px, 13.6svh, 138px);
   height: auto;
   margin: 0 auto clamp(17px, 2.4svh, 26px);
-  filter: drop-shadow(0 0 27px #7364ff77);
 }
 h1 {
   font-weight: 730;
@@ -191,7 +187,7 @@ dialog {
   border: 1px solid #ffffff26;
   box-shadow: 0 25px 100px #02030db3;
 }
-dialog::backdrop { background: #040516ad; backdrop-filter: blur(10px); }
+dialog::backdrop { background: #040516dc; }
 form button { position: absolute; right: 15px; top: 15px; width: 36px; height: 36px; }
 dialog .laptop { color: #b9c3ff; width: 42px; height: 42px; stroke-width: 1.5; }
 h2 { font-size: 24px; letter-spacing: -.04em; margin: 13px 0 10px; line-height: 1.2; }
@@ -246,12 +242,15 @@ dialog .primary { width: 100%; min-height: 46px; }
 @keyframes spin { to { transform: rotate(1turn); } }
 @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
 @keyframes open-dialog { from { transform: translateY(6px) scale(.985); } }
-@keyframes float { 50% { transform: translateY(-5px) rotate(3deg); } }
+@keyframes drift {
+  from { transform: translate(-4%, 0); }
+  to { transform: translate(4%, 4%); }
+}
 @media (prefers-reduced-motion: no-preference) {
   main > * { animation: enter .52s ease-out backwards; }
   dialog[open] { animation: open-dialog .18s ease-out; }
-  body:has(dialog[open]) .globe { animation-play-state: paused; }
-  .globe { animation: enter .5s ease-out backwards, float 6s ease-in-out .5s infinite; }
+  #waves { animation: drift 14s ease-in-out infinite alternate; }
+  body:has(dialog[open], #connect[data-state="busy"]) #waves { animation-play-state: paused; }
   h1 { animation-delay: 55ms; }
   .intro { animation-delay: 110ms; }
   .actions { animation-delay: 165ms; }
