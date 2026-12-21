@@ -46,8 +46,6 @@ body {
   width: var(--size, 2px);
   height: var(--size, 2px);
   margin: -1px;
-  border-radius: 50%;
-  background: transparent;
   opacity: .18;
   transform: translate3d(var(--shift-x, 0px), var(--shift-y, 0px), var(--z, 0px)) scale(var(--scale, 1));
 }
@@ -60,46 +58,24 @@ body {
   transform: rotate(var(--turn, 0deg));
 }
 .sky i.medium { opacity: .26; }
-.sky i::after {
-  content: "";
-  position: absolute;
-  inset: -5px;
-  border-radius: 50%;
-  background: radial-gradient(circle, hsl(calc(215deg + var(--tint, 0deg)) 90% 88% / .7), transparent 72%);
-  opacity: .04;
-  transform: scale(.55);
-}
-.sky i.bright::after { opacity: .22; }
 @keyframes twinkle {
   0%, 100% { opacity: .14; }
   50% { opacity: .42; }
-}
-@keyframes sparkle {
-  0%, 100% { opacity: .04; transform: scale(.55); }
-  50% { opacity: .2; transform: scale(1.28); }
 }
 @keyframes particle-drift {
   from { translate: 0 0; }
   to { translate: var(--drift-x) var(--drift-y); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .sky i, .sky i::after { transition: opacity .55s ease-out, transform .55s ease-out, filter .5s ease-out; }
+  .sky i { transition: opacity .55s ease-out, transform .55s ease-out; }
+  .sky i > svg path { transition: fill .42s ease-out; }
   .sky i.twinkle { animation: twinkle var(--duration, 6s) ease-in-out var(--delay, 0s) infinite; }
-  .sky i.twinkle::after { animation: sparkle var(--duration, 6s) ease-in-out var(--delay, 0s) infinite; }
   .sky i.drift > svg { animation: particle-drift var(--drift-duration) ease-in-out var(--drift-delay) infinite alternate; }
-  .sky i[data-glow], .sky i[data-glow]::after { transition-duration: .42s; opacity: 1; }
+  .sky i[data-glow] { transition-duration: .42s; opacity: 1; }
   .sky i[data-glow] { animation: none; }
-  .sky i[data-glow]::after { animation: none; }
-  .sky i[data-glow="near"]::after { transform: scale(.55); }
-  .sky i[data-glow="close"]::after { transform: scale(1); }
-  .sky i[data-glow="pulse"]::after { transform: scale(1.35); }
-  .sky i[data-glow="near"] { opacity: .76; filter: drop-shadow(0 0 5px #9cefffcc); }
-  .sky i[data-glow="close"] { opacity: 1; filter: drop-shadow(0 0 10px #80eaff) drop-shadow(0 0 20px #a485ffcc); }
-  .sky i[data-glow="pulse"] { opacity: 1; filter: drop-shadow(0 0 13px #a2f3ff) drop-shadow(0 0 25px #a485ff); }
+  .sky i[data-glow="near"] { opacity: .76; }
+  .sky i[data-glow="close"], .sky i[data-glow="pulse"] { opacity: 1; }
   .sky i[data-glow] > svg path { fill: #ffffff; }
-  .sky i[data-glow="near"]::after { opacity: .48; }
-  .sky i[data-glow="close"]::after { opacity: 1; transform: scale(2.1); }
-  .sky i[data-glow="pulse"]::after { opacity: 1; transform: scale(2.5); }
 }
 
 a, button { color: inherit; text-decoration: none; transition: transform .2s, background-color .2s, box-shadow .2s, border-color .2s; }
