@@ -83,11 +83,11 @@ body {
   to { translate: var(--drift-x) var(--drift-y); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .sky i, .sky i::after { transition: opacity .55s ease-out, transform .55s ease-out; }
+  .sky i, .sky i::after { transition: opacity .55s ease-out, transform .55s ease-out, filter .5s ease-out; }
   .sky i.twinkle { animation: twinkle var(--duration, 6s) ease-in-out var(--delay, 0s) infinite; }
   .sky i.twinkle::after { animation: sparkle var(--duration, 6s) ease-in-out var(--delay, 0s) infinite; }
   .sky i.drift > svg { animation: particle-drift var(--drift-duration) ease-in-out var(--drift-delay) infinite alternate; }
-  .sky i[data-glow], .sky i[data-glow]::after { transition-duration: .12s; opacity: 1; }
+  .sky i[data-glow], .sky i[data-glow]::after { transition-duration: .42s; opacity: 1; }
   .sky i[data-glow] { animation: none; }
   .sky i[data-glow]::after { animation: none; }
   .sky i[data-glow="near"]::after { transform: scale(.55); }
