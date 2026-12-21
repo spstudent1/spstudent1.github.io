@@ -47,19 +47,19 @@ body {
   height: var(--size, 2px);
   margin: -1px;
   border-radius: 50%;
-  background: hsl(calc(215deg + var(--tint, 0deg)) 85% 82%);
+  background: transparent;
   opacity: .18;
   transform: translate3d(var(--shift-x, 0px), var(--shift-y, 0px), var(--z, 0px)) scale(var(--scale, 1));
 }
 .sky i > svg {
   position: absolute;
-  inset: -5px;
-  width: calc(100% + 10px);
-  height: calc(100% + 10px);
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
   overflow: visible;
-  border-radius: 50%;
+  transform: rotate(var(--turn, 0deg));
 }
-.sky i.medium { opacity: .28; }
+.sky i.medium { opacity: .26; }
 .sky i::after {
   content: "";
   position: absolute;
@@ -93,13 +93,13 @@ body {
   .sky i[data-glow="near"]::after { transform: scale(.55); }
   .sky i[data-glow="close"]::after { transform: scale(1); }
   .sky i[data-glow="pulse"]::after { transform: scale(1.35); }
-  .sky i[data-glow="near"] { opacity: .62; filter: drop-shadow(0 0 3px #8feaff88); }
-  .sky i[data-glow="close"] { opacity: 1; filter: drop-shadow(0 0 7px #8feaffcc); }
-  .sky i[data-glow="pulse"] { opacity: 1; filter: drop-shadow(0 0 10px #a8eeff); }
-  .sky i[data-glow] > svg circle { fill: #f4fcff; }
-  .sky i[data-glow="near"]::after { opacity: .38; }
-  .sky i[data-glow="close"]::after { opacity: .9; transform: scale(1.7); }
-  .sky i[data-glow="pulse"]::after { opacity: 1; transform: scale(2); }
+  .sky i[data-glow="near"] { opacity: .76; filter: drop-shadow(0 0 5px #9cefffcc); }
+  .sky i[data-glow="close"] { opacity: 1; filter: drop-shadow(0 0 10px #80eaff) drop-shadow(0 0 20px #a485ffcc); }
+  .sky i[data-glow="pulse"] { opacity: 1; filter: drop-shadow(0 0 13px #a2f3ff) drop-shadow(0 0 25px #a485ff); }
+  .sky i[data-glow] > svg path { fill: #ffffff; }
+  .sky i[data-glow="near"]::after { opacity: .48; }
+  .sky i[data-glow="close"]::after { opacity: 1; transform: scale(2.1); }
+  .sky i[data-glow="pulse"]::after { opacity: 1; transform: scale(2.5); }
 }
 
 a, button { color: inherit; text-decoration: none; transition: transform .2s, background-color .2s, box-shadow .2s, border-color .2s; }

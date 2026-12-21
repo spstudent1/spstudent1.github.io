@@ -39,7 +39,7 @@
         x + left > box.left - 28 && x + left < box.right + 28 &&
         y + top > box.top - 30 && y + top < box.bottom + 30)) continue;
       const el = document.createElement('i');
-      el.dataset.shape = 'circle';
+      el.dataset.shape = 'four';
       const shape = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       shape.setAttribute('viewBox', '0 0 100 100');
       shape.setAttribute('aria-hidden', 'true');
@@ -65,17 +65,16 @@
       }
       defs.append(gradient);
       shape.append(defs);
-      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      circle.setAttribute('cx', '50');
-      circle.setAttribute('cy', '50');
-      circle.setAttribute('r', '48');
-      circle.setAttribute('fill', `url(#${gradientId})`);
-      shape.append(circle);
+      const point = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      point.setAttribute('d', 'M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39Z');
+      point.setAttribute('fill', `url(#${gradientId})`);
+      shape.append(point);
       el.append(shape);
-      const sizeDefault = 1.8 + random() * 1.4;
-      const sizeMax = 4.8 + random() * 2.4;
+      const sizeDefault = 1.1 + random() * .7;
+      const sizeMax = 2.6 + random() * 1.5;
       const size = sizeDefault + random() * (sizeMax - sizeDefault);
       el.style.setProperty('--tint', Math.round(random() * 100 - 45) + 'deg');
+      el.style.setProperty('--turn', Math.round(random() * 359) + 'deg');
       const depth = .3 + random() * .7;
       el.style.setProperty('--depth', depth.toFixed(2));
       el.style.setProperty('--z', (depth * 30).toFixed(1) + 'px');
