@@ -70,8 +70,8 @@
       point.setAttribute('fill', `url(#${gradientId})`);
       shape.append(point);
       el.append(shape);
-      const sizeDefault = 1.1 + random() * .7;
-      const sizeMax = 2.6 + random() * 1.5;
+      const sizeDefault = 1.5 + random() * .9;
+      const sizeMax = 3.6 + random() * 1.8;
       const size = sizeDefault + random() * (sizeMax - sizeDefault);
       el.style.setProperty('--tint', Math.round(random() * 100 - 45) + 'deg');
       el.style.setProperty('--turn', Math.round(random() * 359) + 'deg');
