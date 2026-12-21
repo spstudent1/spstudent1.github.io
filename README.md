@@ -10,10 +10,6 @@ The [MIT editor](https://github.com/mit-cml/appinventor-sources/blob/master/appi
 
 Replace `project.aia` and run `python3 prepare.py` locally. Publish both `project.aia` and `preview.json` together. The page checks their SHA-256 match before enabling connection. The Python script is only needed to rebuild.
 
-The compiler targets this single Screen1 export and its specific components, properties and block shapes. It does not implement general Blockly compilation, assets, extensions, multiple screens or messages over 15,000 characters. Review any changed blocks before publishing. Hosting makes the source archive, including its author namespace, accessible to site visitors. The exported WebViewer has IgnoreSslErrors, UsesCamera, UsesLocation and UsesMicrophone enabled.
-
-The payload was generated locally. A live ChromeOS session has not been verified.
-
 ## Deployment
 
 This site is built and deployed to GitHub Pages by the workflow in `.github/workflows/deploy.yml` on every push to `main`.
