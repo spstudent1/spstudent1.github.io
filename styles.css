@@ -102,6 +102,7 @@ nav a, form button {
   color: #d8dbef;
 }
 nav svg { width: 19px; height: 19px; fill: currentColor; }
+nav .portfolio-mark { width: 70%; height: auto; }
 main { position: relative; text-align: center; }
 h1 {
   width: fit-content;
