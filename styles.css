@@ -208,6 +208,17 @@ h1 span {
 }
 a:active, button:enabled:active { transform: scale(.97); }
 
+footer {
+  position: absolute;
+  inset-inline: 0;
+  bottom: clamp(16px, 3.5svh, 32px);
+  padding-inline: 16px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: -.01em;
+  color: #a8aecf99;
+}
+
 dialog {
   width: min(410px, 92vw);
   padding: 34px 28px 20px;
@@ -260,6 +271,7 @@ dialog .primary { width: 100%; min-height: 46px; }
 }
 @media (max-height: 450px) and (min-width: 440px) {
   body { padding: 16px 16px 48px; }
+  footer { bottom: 12px; font-size: 12px; }
   nav { top: 12px; right: 14px; gap: 6px; }
   nav a { width: 34px; height: 34px; }
   .intro { max-width: none; }
@@ -269,12 +281,13 @@ dialog .primary { width: 100%; min-height: 46px; }
 @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
 @keyframes open-dialog { from { transform: translateY(6px) scale(.985); } }
 @media (prefers-reduced-motion: no-preference) {
-  main > * { animation: enter .52s ease-out backwards; }
+  main > *, footer { animation: enter .52s ease-out backwards; }
   dialog[open] { animation: open-dialog .18s ease-out; }
   h1 { animation-delay: 55ms; }
   .intro { animation-delay: 110ms; }
   .actions { animation-delay: 165ms; }
   #status { animation-delay: 220ms; }
+  footer { animation-delay: 260ms; }
 }
 @media (prefers-reduced-motion: reduce) {
   a, button { transition: none; }
